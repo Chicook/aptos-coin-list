@@ -1,9 +1,8 @@
-
 {
   "name": "@manahippo/coin-list",
   "version": "2.3.1",
   "scripts": {
-    "build": "rm -rf dist; rollup -c rollup.config.js",
+    "build": "node init && rm -rf dist; rollup -c rollup.config.js",
     "cli": "ts-node src/lib/cli.ts",
     "admin-cli": "ts-node src/adminCli.ts",
     "test": "ts-node src/adminCli.ts register-coin-symbol USDC -c ../../.aptos/config.yaml -p aggregator"
@@ -17,7 +16,10 @@
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "typings": "dist/index.d.ts",
-  "files": [ "src", "dist" ],
+  "files": [
+    "src",
+    "dist"
+  ],
   "devDependencies": {
     "@rollup/plugin-typescript": "^8.5.0",
     "@rollup/plugin-json": "^5.0.1",
